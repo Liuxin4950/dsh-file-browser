@@ -24,15 +24,37 @@
 
 ## 📦 安装
 
-**方式一:npm(推荐)**
+### 🤖 方式一:把这段话发给你的 AI(最简单)
 
-1. 找到 DSH 的 profile 目录(如 `~/.dsh/profiles/web/`),编辑 `package.json`:
+> 复制下面整段,发给你的 AI 助手,让它代你安装:
+
+```text
+请帮我在 DeepSeek Harness 中安装 npm 包 dsh-file-browser 插件。
+
+安装步骤:
+1. 找到 DSH 的 profile 目录(通常是 ~/.dsh/profiles/web/,以 dsh 实际启动时使用的 profile 为准),
+   打开其中的 package.json 文件;
+2. 在 "dsh" 字段下的 "profile.bundles" 数组末尾追加 "dsh-file-browser"
+   (没有这个数组就新建,保留原有条目);
+3. 在 "dependencies" 对象中追加 "dsh-file-browser": "^0.1.0";
+4. 在该 profile 目录下执行 pnpm install;
+5. 重启 dsh web 进程;
+6. 完成后告诉我,并说明如何验证(刷新网页后,会话右上角应出现 📁 按钮)。
+```
+
+### 👨💻 方式二:手动安装
+
+1. 找到 DSH 的 profile 目录(通常为 `~/.dsh/profiles/web/`),打开它的 `package.json`;
+2. 改两处:
 
 ```json
 {
   "dsh": {
     "profile": {
-      "bundles": ["dsh-file-browser"]
+      "bundles": [
+        "…原有的 bundle 保持不变…",
+        "dsh-file-browser"
+      ]
     }
   },
   "dependencies": {
@@ -41,24 +63,35 @@
 }
 ```
 
-2. 安装并重启 DSH:
+3. 在 profile 目录下执行安装:
 
 ```bash
 pnpm install
-# 重启 dsh web 进程
 ```
 
-3. 刷新网页,会话右上角出现 📁 按钮。
+4. 重启 DSH:
 
-**方式二:本地目录**
-
-```json
-"dependencies": {
-  "dsh-file-browser": "file:/path/to/dsh-file-browser"
-}
+```bash
+# 停掉正在运行的 dsh web,再重新启动
+dsh web
 ```
 
-其余步骤同上。
+5. 刷新网页,右上角出现 📁 按钮即安装成功。
+
+> 本地开发/调试也可以把依赖换成 `"dsh-file-browser": "file:/path/to/dsh-file-browser"`,其余步骤相同。
+
+### ✅ 验证安装
+
+- **界面**:刷新网页后,会话右上角出现 📁 图标按钮(在日志下载按钮旁)
+- **接口**:命令行执行,返回 JSON 即正常:
+
+```bash
+curl "http://127.0.0.1:3080/api/file-browser/list?cwd=$HOME"
+```
+
+- **故障排查**:
+  - 按钮没出现 → 确认 bundles 数组里加了 `"dsh-file-browser"` 且 `pnpm install` 成功,然后**重启了进程并强制刷新网页**(`Ctrl+Shift+R`)
+  - 点按钮树是空的 → 确认 host 端已重启(host 代码只在进程启动时加载)
 
 ## 🧭 使用
 
