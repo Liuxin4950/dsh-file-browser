@@ -1,0 +1,5 @@
+# dsh-file-browser 的安装清单:在 host 组合里插入本插件一行。
+# 一个插件包被 profile 列为 bundle 时,这一层会被当作 patch 应用。
+- insert:
+    - id: file-browser
+      name: 'dsh-file-browser'
